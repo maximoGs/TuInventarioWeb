@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Clean scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.45);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(100, 116, 139, 0.7);
+  }
+}
+
+/* =========================================================================
+   MOTOR DE IMPRESIÓN TÉRMICA DE ALTA PRECISIÓN
+   Oculta toda la interfaz de la app al imprimir y renderiza únicamente el
+   lienzo térmico (ticket 58mm/80mm o etiquetas de código de barras) en
+   monocromo puro sin márgenes ni encabezados del navegador.
+   ========================================================================= */
+#thermal-print-portal {
+  display: none;
+}
+
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body > #root {
+    display: none !important;
+  }
+
+  body > #thermal-print-portal {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .thermal-page-break {
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .thermal-page-break:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
